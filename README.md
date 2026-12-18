@@ -1,72 +1,73 @@
-<p align="center">
-  <img src="resources/com/digitalignite/iec850lens/res/logo_720.png" alt="DIGITAL IGNITE" width="320">
-</p>
-<h1 align="center">IEC850Lens</h1>
-<p align="center">
-  <b>IEC 61850 IED discovery and data model mapping for Windows</b><br>
-  A free tool by <a href="https://www.di-morocco.com">DIGITAL IGNITE</a>
-</p>
+# IEC850Lens
+
+**Explore IEC 61850 data models and live values on Windows**
+
+A free, read-only MMS client by [DIGITAL IGNITE](https://www.di-morocco.com).
+
+[![Download the Windows MSI from the latest release](https://img.shields.io/badge/Download-Windows%20MSI-56248C?style=for-the-badge)](../../releases/latest)
+
+**Windows 10 or 11** · 64-bit · Java runtime included
+
+[Installation](#installation) · [Quick start](#quick-start) · [Exports](#exports) · [All releases](../../releases)
+
+IEC850Lens lets substation engineers inspect the data model an intelligent electronic device (IED) exposes over MMS. During commissioning or factory and site acceptance tests (FAT/SAT), you can check signal names, read values with their quality and timestamps, and export the results for your test records.
+
+## Installation
+
+1. Open the [latest GitHub release](../../releases/latest).
+2. Under **Assets**, download the file ending in `.msi`, such as `IEC850Lens-x.y.z.msi`.
+3. Run the installer and follow the prompts. Installing in `Program Files` requires administrator rights.
+4. Open **IEC850Lens** from the **DIGITAL IGNITE** folder in the Windows Start menu or use the desktop shortcut.
+
+The installer includes the Java runtime. You can skip the **Source code** archives.
+
+## Quick start
+
+1. Click **+ Add IEDs**. Enter one IED address per line. You can include a port and a label. The default MMS port is TCP `102`.
+2. Select an IED and click **Discover**. Use **Discover all** to read all listed devices in parallel.
+3. Open **Data model** and search for a logical node, such as `XCBR`. Press **Enter** to jump to the next match.
+4. Select **Read values** for a single update or **Live refresh** for periodic updates.
+5. Choose **Export** to save your results. When finished, click **Disconnect** to release the IED connection.
+
+> [!NOTE]
+> IEC850Lens opens an active MMS connection to each selected IED. Use it only with devices you are authorized to access. The client reads directories, definitions and values. It does not write values, operate controls, enable reports or transfer files to or from the IED.
+
+## What you can inspect
+
+| Tab | Information available |
+| --- | --- |
+| **Overview** | Vendor, model, serial number, hardware and software revisions, and counts of model elements and control blocks. |
+| **Data model** | Logical devices (LD), logical nodes (LN), data objects (DO) and data attributes (DA). Inspect types, functional constraints, values, quality and timestamps. |
+| **Data sets** | Members of each data set and their current values. |
+| **Reports** | Buffered and unbuffered report control blocks (BRCBs and URCBs), including report IDs, data set references, trigger options and timing. |
+| **GOOSE** | GOOSE control block settings, including destination MAC address, APPID, VLAN, priority and transmission intervals. |
+
+### Connection settings and IEC 61850 field reference
+
+- **Connections** — Set a custom port for each IED and configure the response timeout. Each device shows its own status, such as discovered, offline, connection refused or timeout. You can also read all values during discovery.
+- **Identification** — Device information comes from `LPHD.PhyNam` and `LLN0.NamPlt`.
+- **Logical nodes** — The browser includes IEC 61850-7-4 class descriptions for nodes such as `XCBR`, `PTOC` and `MMXU`. Functional constraints include `ST`, `MX`, `CF`, `DC`, `SP` and `CO`.
+- **Report control blocks** — Inspect `RptID`, `DatSet`, enabled status, `ConfRev`, `BufTm`, `IntgPd`, `TrgOps` and `OptFlds`.
+- **GOOSE control blocks** — Inspect `GoID`, `DatSet`, enabled status, `ConfRev`, destination MAC address, APPID, VLAN, priority, `MinTime` and `MaxTime`.
+- **Read-only services** — `GetServerDirectory`, `GetLogicalDeviceDirectory`, `GetLogicalNodeDirectory`, `GetDataDefinition`, `GetDataValues`, `GetDataSetDirectory` and `GetRCBValues`.
+
+## Exports
+
+| Format | Contents |
+| --- | --- |
+| **PDF** | A discovery report with device identification, logical nodes, data sets, report and GOOSE control blocks, and data object mappings. |
+| **ICD** | An IED Capability Description file reconstructed from the model available over MMS. |
+| **CID** | A Configured IED Description file with a communication section for the IP address and GSE addresses. |
+
+> [!IMPORTANT]
+> **Validate ICD and CID exports before engineering use.** MMS exposes only part of the original engineering configuration. IEC850Lens infers common data classes, exports enumerations as `INT8` and suggests an IED name from the logical device names.
+
+## About DIGITAL IGNITE
+
+[DIGITAL IGNITE](https://www.di-morocco.com) develops software for substation automation, energy management and OT/ICS cybersecurity. Its free industrial protocol tools also include **ModbusLens** for Modbus TCP and **IEC104Lens** for IEC 60870-5-104.
+
+[Email DIGITAL IGNITE](mailto:contact@di-morocco.com) · [LinkedIn](https://www.linkedin.com/company/digitignite/) · [YouTube](https://www.youtube.com/@DIGITALIGNITE-MA)
+
 ---
-About
-IEC850Lens is a free tool developed by DIGITAL IGNITE to help engineers test industrial protocols, in
-this case IEC 61850 (MMS).
-Type in the IP addresses of your IEDs. IEC850Lens connects to each one, reads the data model the IED publishes
-about itself and lays it out clearly: logical devices, logical nodes, data objects and attributes, data sets,
-report control blocks and GOOSE control blocks, with live values.
-It is meant for substation automation engineers, commissioning and FAT/SAT teams, system integrators and OT
-security assessors who need to see quickly what an IED really exposes on the network.
 
-Features
-Discovery
-Add one or many IEDs at once: IP address, optional port and label (one per line)
-Custom MMS port per IED (TCP 102 by default)
-Discover a single IED, or all of them in parallel
-Configurable response timeout
-Clear status for each IED: discovered, offline, connection refused, timeout…
-Data model mapping
-Full LD / LN / DO / DA tree with functional constraints (ST, MX, CF, DC, SP, CO, …)
-Description of each logical node class from IEC 61850-7-4 (XCBR, PTOC, MMXU, …)
-Search the whole model (Enter jumps to the next match)
-Attribute table showing the type and current value of every attribute
-
-Live values
-Values with quality and timestamp
-Read values on demand, or Live refresh on a timer
-Optionally read every value during discovery
-Device identification
-Vendor, model, serial number, hardware and software revision (LPHD.PhyNam / LLN0.NamPlt)
-Model statistics: LD, LN, DO, DA, data sets, RCBs, GoCBs
-Data sets, reports and GOOSE
-Data sets with every member and its current value
-Report control blocks (URCB / BRCB): RptID, DatSet, enabled, ConfRev, BufTm, IntgPd, TrgOps, OptFlds
-GOOSE control blocks: GoID, DatSet, enabled, ConfRev, destination MAC, APPID, VLAN, priority, MinTime / MaxTime
-
-Export
-ICD file rebuilt from the discovered model
-CID file with a communication section (IP address and GSE addresses)
-Branded PDF discovery report (device identification, LN table, data sets, RCBs, GoCBs, data object mapping)
-
-Installation
-Download the latest `IEC850Lens-x.y.z.msi` from the Releases page.
-Run the installer (Next → Next → Install). Administrator rights are needed to install into Program Files.
-Start IEC850Lens from the Start menu (group DIGITAL IGNITE) or the desktop shortcut.
-Requirements: Windows 10 or 11, 64-bit. The Java runtime is included in the installer, so nothing else is
-needed.
-Quick start
-Click + Add IEDs and enter one IP address per line, e.g. `192.168.10.21` or `192.168.10.22:102 Bay 1 protection`.
-Select an IED and click Discover, or click Discover all.
-Browse the Overview, Data model, Data sets, Reports and GOOSE tabs.
-Use Export to save an ICD, a CID or a PDF report.
-Click Disconnect when you are done, so the IED frees the client connection.
-
-About DIGITAL IGNITE
-DIGITAL IGNITE builds software for industrial and power-utility environments: OT/ICS cybersecurity, substation
-automation and energy tools. IEC850Lens is part of a family of free tools for testing industrial protocols,
-alongside ModbusLens (Modbus TCP) and IEC104Lens (IEC 60870-5-104).
-	
-🌐 Website	www.di-morocco.com
-✉️ Email	contact@di-morocco.com
-💼 LinkedIn	linkedin.com/company/digitignite
-▶️ YouTube	@DIGITALIGNITE-MA
----
-<p align="center">© 2026 DIGITAL IGNITE. All rights reserved.</p>
+© 2026 DIGITAL IGNITE. All rights reserved.
